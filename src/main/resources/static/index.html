@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">P</div>
+        <div>
+            <h1>Smart Parking</h1>
+            <span>Vehicle Tracking System</span>
+        </div>
+    </div>
+    <button class="refresh-btn" onclick="loadDashboard()">↻ Refresh</button>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <div>
+            <p class="eyebrow">PARKING CONTROL CENTER</p>
+            <h2>Manage your parking area<br>in one place.</h2>
+            <p class="hero-text">Register vehicles, allocate slots automatically, track exits and maintain parking history.</p>
+        </div>
+        <div class="hero-visual">
+            <div class="car-icon">🚗</div>
+            <div class="road-line"></div>
+        </div>
+    </section>
+
+    <section class="stats-grid">
+        <div class="stat-card"><span>Total Slots</span><strong id="totalSlots">0</strong></div>
+        <div class="stat-card available"><span>Available</span><strong id="availableSlots">0</strong></div>
+        <div class="stat-card occupied"><span>Occupied</span><strong id="occupiedSlots">0</strong></div>
+        <div class="stat-card"><span>Parked Vehicles</span><strong id="parkedVehicles">0</strong></div>
+    </section>
+
+    <section class="content-grid">
+        <div class="panel">
+            <div class="panel-head">
+                <div>
+                    <p class="eyebrow">NEW ENTRY</p>
+                    <h3>Register Vehicle</h3>
+                </div>
+                <span class="badge">AUTO SLOT</span>
+            </div>
+            <form id="vehicleForm">
+                <label>Vehicle Number
+                    <input id="vehicleNumber" placeholder="e.g. TS09AB1234" required>
+                </label>
+                <label>Owner Name
+                    <input id="ownerName" placeholder="Enter owner name" required>
+                </label>
+                <label>Vehicle Type
+                    <select id="vehicleType">
+                        <option value="BIKE">Bike</option>
+                        <option value="CAR">Car</option>
+                    </select>
+                </label>
+                <button class="primary-btn" type="submit">Park Vehicle →</button>
+            </form>
+            <div id="formMessage" class="message"></div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head">
+                <div>
+                    <p class="eyebrow">QUICK ACTION</p>
+                    <h3>Search Vehicle</h3>
+                </div>
+            </div>
+            <div class="search-row">
+                <input id="searchNumber" placeholder="Vehicle number">
+                <button class="secondary-btn" onclick="searchVehicle()">Search</button>
+            </div>
+            <div id="searchResult" class="result-card empty">Search a currently parked vehicle.</div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head">
+            <div>
+                <p class="eyebrow">LIVE VIEW</p>
+                <h3>Parking Status</h3>
+            </div>
+            <div class="legend"><span>● Available</span><span>● Occupied</span></div>
+        </div>
+        <div id="slotGrid" class="slot-grid"></div>
+    </section>
+
+    <section class="content-grid">
+        <div class="panel">
+            <div class="panel-head">
+                <div><p class="eyebrow">ACTIVE</p><h3>Parked Vehicles</h3></div>
+            </div>
+            <div id="parkedList"></div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head">
+                <div><p class="eyebrow">HISTORY</p><h3>Recent Exits</h3></div>
+            </div>
+            <div id="historyList"></div>
+        </div>
+    </section>
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
